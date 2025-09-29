@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>comprobando su correo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .verify-container {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+    }
+    .verify-container h2 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .verify-container p {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .pin-inputs {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .pin-inputs input {
+      width: 45px;
+      height: 50px;
+      font-size: 24px;
+      text-align: center;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .pin-inputs input:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+    .verify-btn {
+      width: 100%;
+      background: #007bff;
+      color: #fff;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .verify-btn:hover {
+      background: #0056b3;
+    }
+    .resend {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    .resend a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .resend a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="verify-container">
+    <h2>Verifica tu Correo</h2>
+    <p>Hemos enviado un código de 6 dígitos a tu correo. Por favor, ingrésalo abajo.</p>
+    <form action="index.html" method="post" id="pinForm">
+      <div class="pin-inputs">
+        <input type="text" name="pin1" maxlength="1" required>
+        <input type="text" name="pin2" maxlength="1" required>
+        <input type="text" name="pin3" maxlength="1" required>
+        <input type="text" name="pin4" maxlength="1" required>
+        <input type="text" name="pin5" maxlength="1" required>
+        <input type="text" name="pin6" maxlength="1" required>
+      </div>
+       <form action="index.html">
+    <input type="submit"  class="btn" value="verificar" style="padding: 5px 25px; background-color: rgb(0, 47, 255); color: white; border: none; border-radius: 6px; font-weight: bold;">
+      ¿No recibiste el código? <a href="#">Reenviar</a>
+    </div>
+    </div>
+    </form>
+  </div>
+  <script>
+    const inputs = document.querySelectorAll('.pin-inputs input');
+    inputs.forEach((input, index) => {
+      input.addEventListener('input', () => {
+        if (input.value.length === 1 && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+      });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === "Backspace" && input.value === "" && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+    });
+    document.getElementById('pinForm').addEventListener('submit', function(e) {
+      const pin = Array.from(inputs).map(input => input.value).join('');
+      console.log("Código ingresado:", pin); 
+    });
+  </script>
+</body>
+</html>
